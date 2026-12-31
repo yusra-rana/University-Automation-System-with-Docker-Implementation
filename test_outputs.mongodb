@@ -1,0 +1,26 @@
+use("UniversityDB");
+db.Students.drop();
+db.createCollection("Students");
+
+db.Students.insertMany([
+  { StudentID: "BCS-001", Name: "Ali Ahmed", Age: 21, Department: "Computer Science", Semester: 5, CGPA: 3.45 },
+  { StudentID: "BCS-002", Name: "Sara Khan", Age: 20, Department: "Computer Science", Semester: 4, CGPA: 3.20 },
+  { StudentID: "BBA-001", Name: "Hira Ahmed", Age: 22, Department: "Business Administration", Semester: 6, CGPA: 3.65 },
+  { StudentID: "BSIT-001", Name: "Usman Ali", Age: 21, Department: "Information Technology", Semester: 5, CGPA: 2.85 },
+  { StudentID: "BCS-003", Name: "Fatima Noor", Age: 20, Department: "Computer Science", Semester: 3, CGPA: 3.80 }
+]);
+use("UniversityDB");
+db.Students.find();
+use("UniversityDB");
+db.Students.findOne({ StudentID: "BCS-001" });
+use("UniversityDB");
+db.Students.find({ Department: "Computer Science" });
+
+use("UniversityDB");
+db.Students.find({ CGPA: { $gt: 3.0 } });
+
+use("UniversityDB");
+db.Students.updateOne({ StudentID: "BCS-002" }, { $set: { CGPA: 3.75 } });
+db.Students.findOne({ StudentID: "BCS-002" });
+
+

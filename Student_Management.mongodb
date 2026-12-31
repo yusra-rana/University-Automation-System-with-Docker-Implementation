@@ -1,0 +1,37 @@
+use("UniversityDB");
+
+// Display all student records
+db.Students.find();
+
+// Find student by StudentID
+db.Students.findOne({ StudentID: "BCS-001" });
+
+// Find Computer Science students
+db.Students.find({ Department: "Computer Science" });
+
+// Find students with CGPA greater than 3.0
+db.Students.find({ CGPA: { $gt: 3.0 } });
+
+// ==========================================
+// TASK 5: UPDATE DATA
+// ==========================================
+// Update CGPA of BCS-002 (Sara Khan) to 3.75
+use("UniversityDB");
+db.Students.updateOne(
+  { StudentID: "BCS-002" },
+  { $set: { CGPA: 3.75 } }
+);
+
+// Verify the update
+db.Students.findOne({ StudentID: "BCS-002" });
+
+
+// ==========================================
+// TASK 6: DELETE DATA
+// ==========================================
+// Delete student BSIT-001 (Usman Ali)
+use("UniversityDB");
+db.Students.deleteOne({ StudentID: "BSIT-001" });
+
+// Display all remaining documents to verify deletion
+db.Students.find();
