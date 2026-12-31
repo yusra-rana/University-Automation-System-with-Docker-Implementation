@@ -1,0 +1,2 @@
+ErrorNumber,ErrorMessage
+547,"The INSERT statement conflicted with the FOREIGN KEY constraint ""FK_Enrollment_Student"". The conflict occurred in database ""UAMS_Final"", table ""Academic.Student"", column 'StudentID'."
