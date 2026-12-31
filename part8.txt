@@ -1,0 +1,136 @@
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'uams.activity',
+    indexFilterSet: false,
+    parsedQuery: {
+      studentId: {
+        $eq: 'S001'
+      }
+    },
+    queryHash: 'F912DB12',
+    planCacheKey: '792F0F40',
+    optimizationTimeMillis: NumberInt('0'),
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: {
+          studentId: NumberInt('1'),
+          at: NumberInt('-1')
+        },
+        indexName: 'studentId_1_at_-1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          studentId: [],
+          at: []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: NumberInt('2'),
+        direction: 'forward',
+        indexBounds: {
+          studentId: [
+            '["S001", "S001"]'
+          ],
+          at: [
+            '[MaxKey, MinKey]'
+          ]
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: NumberInt('2'),
+    executionTimeMillis: NumberInt('3'),
+    totalKeysExamined: NumberInt('2'),
+    totalDocsExamined: NumberInt('2'),
+    executionStages: {
+      stage: 'FETCH',
+      nReturned: NumberInt('2'),
+      executionTimeMillisEstimate: NumberInt('0'),
+      works: NumberInt('3'),
+      advanced: NumberInt('2'),
+      needTime: NumberInt('0'),
+      needYield: NumberInt('0'),
+      saveState: NumberInt('0'),
+      restoreState: NumberInt('0'),
+      isEOF: NumberInt('1'),
+      docsExamined: NumberInt('2'),
+      alreadyHasObj: NumberInt('0'),
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: NumberInt('2'),
+        executionTimeMillisEstimate: NumberInt('0'),
+        works: NumberInt('3'),
+        advanced: NumberInt('2'),
+        needTime: NumberInt('0'),
+        needYield: NumberInt('0'),
+        saveState: NumberInt('0'),
+        restoreState: NumberInt('0'),
+        isEOF: NumberInt('1'),
+        keyPattern: {
+          studentId: NumberInt('1'),
+          at: NumberInt('-1')
+        },
+        indexName: 'studentId_1_at_-1',
+        isMultiKey: false,
+        multiKeyPaths: {
+          studentId: [],
+          at: []
+        },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: NumberInt('2'),
+        direction: 'forward',
+        indexBounds: {
+          studentId: [
+            '["S001", "S001"]'
+          ],
+          at: [
+            '[MaxKey, MinKey]'
+          ]
+        },
+        keysExamined: NumberInt('2'),
+        seeks: NumberInt('1'),
+        dupsTested: NumberInt('0'),
+        dupsDropped: NumberInt('0')
+      }
+    }
+  },
+  command: {
+    find: 'activity',
+    filter: {
+      studentId: 'S001'
+    },
+    sort: {
+      at: NumberInt('-1')
+    },
+    $db: 'uams'
+  },
+  serverInfo: {
+    host: 'a578d4b59371',
+    port: NumberInt('27017'),
+    version: '7.0.50',
+    gitVersion: '1d048c2294aeba3b4fb21b8d1de1ed1735750a77'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: NumberInt('104857600'),
+    internalQueryFacetMaxOutputDocSizeBytes: NumberInt('104857600'),
+    internalLookupStageIntermediateDocumentMaxSizeBytes: NumberInt('104857600'),
+    internalDocumentSourceGroupMaxMemoryBytes: NumberInt('104857600'),
+    internalQueryMaxBlockingSortMemoryUsageBytes: NumberInt('104857600'),
+    internalQueryProhibitBlockingMergeOnMongoS: NumberInt('0'),
+    internalQueryMaxAddToSetBytes: NumberInt('104857600'),
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: NumberInt('104857600'),
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: NumberInt('1')
+}
